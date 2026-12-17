@@ -1,6 +1,19 @@
 import { expect, it } from "vitest";
 
-const coerceAmount = (amount: number | { amount: number }) => {};
+
+
+const coerceAmount = (amount: number | {
+  amount: number;
+}) => {
+
+  if (typeof amount === "number") {
+    return amount;
+  } else if ("amount" in amount) {
+    return amount.amount;
+  }
+
+  return undefined;
+};
 
 it("Should return the amount when passed an object", () => {
   expect(coerceAmount({ amount: 20 })).toEqual(20);
